@@ -94,6 +94,89 @@ def transit_crown_to_bstar():
     t.forward(SIZE)
     t.right(SMALL_ANGLE)
 
+def outer_circle():
+    blue_star()
+    transit_bstar_to_bcrown()
+    for _ in range(3):
+        blue_crown()
+        if _ < 2:
+            transit_crown_to_crown()
+
+def transit_outer_circle_to_laurel_fill():
+    t.forward(SIZE)
+    t.left(BIG_ANGLE)
+    t.forward(SIZE)
+    t.right(180)
+
+def laurel_fill():
+    big_rhomb()
+    t.left(BIG_ANGLE)
+    big_rhomb()
+
+def transit_laurel_fill_to_outer_circle():
+    t.forward(SIZE)
+    t.left(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.left(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.left(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.left(BIG_ANGLE)
+    t.forward(SIZE)
+    t.right(SMALL_ANGLE)
+
+def transit_circle_to_double_star():
+    t.right(BIG_ANGLE)
+    t.forward(SIZE)
+    t.right(BIG_ANGLE)
+    t.forward(SIZE)
+    t.left(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.left(BIG_ANGLE)
+    t.forward(SIZE)
+    t.right(SMALL_ANGLE)
+
+def transit_double_star_arm_to_next_arm():
+    t.forward(SIZE)
+    t.right(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.left(BIG_ANGLE_REM)
+
+def double_star_arm():
+    small_rhomb()
+    t.right(SMALL_ANGLE_REM)
+    small_rhomb()
+    t.left(SMALL_ANGLE_REM)
+    big_rhomb()
+
+def transit_double_star_to_blue_star():
+    t.forward(SIZE)
+    t.right(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.right(SMALL_ANGLE)
+    t.forward(SIZE)
+    t.left(SMALL_ANGLE_REM)
+    t.forward(SIZE)
+    t.right(BIG_ANGLE)
+    t.forward(SIZE)
+    t.right(SMALL_ANGLE)
+
+def transit_blur_star_to_double_star():
+    t.right(BIG_ANGLE)
+
+def double_star():
+    for _ in range(5):
+        double_star_arm()
+        transit_double_star_arm_to_next_arm()
+
+
+def draw_outer_circles():
+    for _ in range(5):
+        outer_circle()
+        transit_outer_circle_to_laurel_fill()
+        laurel_fill()
+        transit_laurel_fill_to_outer_circle()
+
 ##########============---------- Main ----------============##########
 
 t.speed(0)
@@ -112,15 +195,22 @@ for _ in range(5):
 # t.speed(1)
 
 transit_crown_to_bstar()
+draw_outer_circles()
+
+transit_circle_to_double_star()
+double_star()
+t.speed(1)
+transit_double_star_to_blue_star()
 blue_star()
-transit_bstar_to_bcrown()
-for _ in range(3):
-    blue_crown()
-    transit_crown_to_crown()
+transit_circle_to_double_star()
+double_star()
 
 
 
 
 
 
-# t.mainloop()
+
+
+
+t.mainloop()
